@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+def keyPath = System.getenv('TUCK_STORE')
+android {
+    namespace 'app.tuck'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'app.tuck'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (keyPath) {
+            production {
+                storeFile file(keyPath)
+                storePassword System.getenv('TUCK_PASSWORD')
+                keyAlias 'tuck'
+                keyPassword System.getenv('TUCK_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (keyPath) signingConfig signingConfigs.production
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

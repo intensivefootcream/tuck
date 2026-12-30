@@ -1,0 +1,19 @@
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
+    <application tools:targetApi="33" android:dataExtractionRules="@xml/backup_rules"
+        android:enableOnBackInvokedCallback="true" android:label="Tuck" android:fullBackupContent="false" android:allowBackup="false" android:icon="@drawable/logo"
+        android:theme="@style/AppTheme" android:resizeableActivity="true" android:usesCleartextTraffic="false">
+        <activity android:name=".LibraryActivity" android:exported="true" android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

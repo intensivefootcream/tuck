@@ -1,0 +1,10 @@
+<resources>
+    <string name="scan_error">Couldn’t read apps. Reopen Tuck to retry.</string>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#548E76</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
